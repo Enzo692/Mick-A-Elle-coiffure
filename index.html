@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mick A Elle Coiffure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--dark:#1a1a1a;--cream:#faf8f4;--white:#ffffff;--text:#3a3a3a;--muted:#888;--light:#f0ede6}
+body{font-family:'Jost',sans-serif;color:var(--text);background:var(--cream);scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;background:rgba(26,26,26,0.97);border-bottom:1px solid rgba(201,168,76,0.15)}
+.nav-logo{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;letter-spacing:2px;flex-shrink:0}
+.nav-links{display:flex;gap:0;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.7);font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.5rem 1rem;transition:color 0.2s;border-radius:3px}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{background:var(--gold);color:#fff !important;padding:0.5rem 1.2rem !important;border-radius:3px;font-size:0.78rem !important;letter-spacing:1.5px;text-transform:uppercase;margin-left:1rem;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+/* ===== SECTIONS ===== */
+.page-section{display:none;padding-top:70px;min-height:100vh}
+.page-section.active{display:block}
+
+/* ===== HERO ===== */
+.hero{background:var(--dark);padding:5rem 3rem 4rem;text-align:center;position:relative;overflow:hidden;border-bottom:3px solid var(--gold)}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-eyebrow{color:var(--gold);font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:1.2rem;position:relative}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);color:#fff;line-height:1.1;margin-bottom:0.75rem;position:relative}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{color:rgba(255,255,255,0.5);font-size:0.95rem;letter-spacing:2px;margin-bottom:1rem;position:relative}
+.hero-tagline{font-family:'Playfair Display',serif;font-style:italic;color:rgba(255,255,255,0.75);font-size:1.2rem;margin-bottom:2rem;position:relative}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-gold{background:var(--gold);color:#fff;padding:0.85rem 2rem;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;border-radius:3px;border:none;cursor:pointer;transition:opacity 0.2s;font-family:'Jost',sans-serif}
+.btn-gold:hover{opacity:0.85}
+.btn-outline{border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:0.85rem 2rem;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;border-radius:3px;background:transparent;cursor:pointer;transition:border-color 0.2s,color 0.2s;font-family:'Jost',sans-serif}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== ACCUEIL ATOUTS ===== */
+.atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;background:var(--gold)}
+.atout{padding:2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.2)}
+.atout:last-child{border-right:none}
+.atout-icon{font-size:1.8rem;margin-bottom:0.75rem}
+.atout-title{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:0.4rem}
+.atout-text{font-size:0.8rem;color:rgba(255,255,255,0.8);line-height:1.5}
+
+/* ===== ABOUT ===== */
+.about-section{background:var(--white);padding:4rem 3rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto}
+.about-dark{background:var(--dark);padding:3rem;border-radius:4px;border-left:4px solid var(--gold)}
+.about-dark-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);margin-bottom:1rem;line-height:1.3}
+.about-dark-text{color:rgba(255,255,255,0.65);line-height:1.85;font-weight:300;font-size:0.95rem}
+.section-label{color:var(--gold);font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:0.6rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--dark);line-height:1.25;margin-bottom:1rem}
+.section-line{width:45px;height:2px;background:var(--gold);margin-bottom:1.5rem}
+.about-desc{color:var(--text);line-height:1.85;font-weight:300;margin-bottom:1.5rem;font-size:0.95rem}
+.about-list{display:flex;flex-direction:column;gap:0.75rem}
+.about-item{display:flex;gap:1rem;align-items:flex-start}
+.about-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:0.5rem;flex-shrink:0}
+.about-item-text{font-size:0.9rem;color:var(--text);font-weight:300;line-height:1.6}
+
+/* ===== SERVICES ===== */
+.services-section{background:var(--cream);padding:4rem 3rem}
+.services-intro{max-width:1100px;margin:0 auto 3rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.service-card{background:var(--white);padding:2.5rem 2rem;border-radius:4px;border-bottom:3px solid transparent;transition:border-color 0.3s,transform 0.25s}
+.service-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.svc-icon{font-size:2rem;margin-bottom:1.2rem}
+.svc-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--dark);margin-bottom:0.75rem}
+.svc-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;font-weight:300;margin-bottom:1.25rem}
+.svc-items{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.25rem}
+.svc-item{display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;padding:0.4rem 0;border-bottom:1px dashed #eee}
+.svc-item:last-child{border-bottom:none}
+.svc-item-name{color:var(--text);font-weight:300}
+.svc-item-price{color:var(--gold);font-weight:500;white-space:nowrap}
+.svc-from{font-size:0.75rem;color:var(--gold);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+
+/* ===== TARIFS ===== */
+.tarifs-section{background:var(--white);padding:4rem 3rem}
+.tarifs-intro{max-width:1100px;margin:0 auto 3rem}
+.tarifs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.tarif-card{background:var(--cream);padding:2rem;border-radius:4px;border-top:3px solid var(--gold)}
+.tarif-card-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem}
+.tarif-row{display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px dashed #e0dcd4;font-size:0.9rem}
+.tarif-row:last-child{border-bottom:none}
+.tarif-name{color:var(--text);font-weight:300}
+.tarif-price{color:var(--gold);font-weight:500}
+.tarif-note{font-size:0.75rem;color:var(--muted);margin-top:1rem;font-style:italic}
+
+/* ===== PLANNING / RDV ===== */
+.rdv-section{background:var(--cream);padding:4rem 3rem}
+.rdv-intro{max-width:900px;margin:0 auto 3rem}
+.rdv-container{max-width:900px;margin:0 auto;background:var(--white);border-radius:6px;overflow:hidden;border:1px solid #e8e4dc}
+.rdv-steps{display:flex;border-bottom:2px solid var(--cream)}
+.rdv-step{flex:1;padding:1rem;text-align:center;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent;transition:all 0.2s;cursor:default}
+.rdv-step.active{color:var(--gold);border-bottom-color:var(--gold)}
+.rdv-step.done{color:#5b8a4e}
+.rdv-body{padding:2rem}
+.rdv-panel{display:none}
+.rdv-panel.active{display:block}
+
+.services-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem}
+.svc-btn{padding:1.2rem 1rem;border:1.5px solid #e8e4dc;border-radius:4px;background:var(--white);cursor:pointer;text-align:center;transition:all 0.2s;font-family:'Jost',sans-serif}
+.svc-btn:hover{border-color:var(--gold)}
+.svc-btn.selected{border-color:var(--gold);background:#fdf9f0}
+.svc-btn-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.svc-btn-name{font-size:0.85rem;font-weight:500;color:var(--dark);margin-bottom:0.25rem}
+.svc-btn-price{font-size:0.78rem;color:var(--gold)}
+
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cal-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark)}
+.cal-nav{background:none;border:1px solid #e8e4dc;width:32px;height:32px;border-radius:3px;cursor:pointer;font-size:1rem;color:var(--muted);transition:border-color 0.2s}
+.cal-nav:hover{border-color:var(--gold);color:var(--gold)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:1.5rem}
+.cal-day-name{text-align:center;font-size:0.72rem;letter-spacing:1px;color:var(--muted);padding:0.4rem 0;text-transform:uppercase}
+.cal-day{text-align:center;padding:0.55rem 0.3rem;border-radius:3px;font-size:0.85rem;cursor:pointer;border:1px solid transparent;transition:all 0.2s;color:var(--text)}
+.cal-day:hover:not(.disabled):not(.empty){border-color:var(--gold);color:var(--gold)}
+.cal-day.selected{background:var(--gold);color:#fff;border-color:var(--gold)}
+.cal-day.disabled{color:#ccc;cursor:not-allowed}
+.cal-day.empty{cursor:default}
+.cal-day.today{font-weight:500;color:var(--gold)}
+
+.slots-title{font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem}
+.slots{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem}
+.slot{padding:0.5rem 1rem;border:1px solid #e8e4dc;border-radius:3px;font-size:0.85rem;cursor:pointer;transition:all 0.2s;background:var(--white);font-family:'Jost',sans-serif;color:var(--text)}
+.slot:hover{border-color:var(--gold);color:var(--gold)}
+.slot.selected{background:var(--gold);color:#fff;border-color:var(--gold)}
+.slot.taken{background:#f8f5f0;color:#ccc;cursor:not-allowed;border-color:#eee}
+
+.rdv-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.rdv-form .full{grid-column:1/-1}
+.rdv-form label{font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.4rem}
+.rdv-form input,.rdv-form textarea,.rdv-form select{width:100%;padding:0.75rem;border:1px solid #e8e4dc;border-radius:3px;font-family:'Jost',sans-serif;font-size:0.9rem;color:var(--dark);background:var(--white);outline:none;transition:border-color 0.2s}
+.rdv-form input:focus,.rdv-form textarea:focus,.rdv-form select:focus{border-color:var(--gold)}
+.rdv-form textarea{resize:vertical;min-height:80px}
+.rdv-summary{background:var(--cream);padding:1.25rem;border-radius:4px;margin-bottom:1.5rem;border-left:3px solid var(--gold)}
+.rdv-summary-row{display:flex;justify-content:space-between;font-size:0.88rem;padding:0.3rem 0}
+.rdv-summary-label{color:var(--muted);font-weight:300}
+.rdv-summary-value{color:var(--dark);font-weight:500}
+.rdv-nav{display:flex;justify-content:space-between;align-items:center}
+.rdv-confirm-box{text-align:center;padding:2rem}
+.rdv-confirm-icon{font-size:3rem;margin-bottom:1rem}
+.rdv-confirm-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:0.75rem}
+.rdv-confirm-text{color:var(--muted);line-height:1.7;font-size:0.9rem}
+
+/* ===== LOCALISATION ===== */
+.loc-section{background:var(--white);padding:4rem 3rem}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto;align-items:start}
+.loc-infos{display:flex;flex-direction:column;gap:2rem}
+.loc-item{display:flex;gap:1.25rem;align-items:flex-start}
+.loc-item-icon{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;color:var(--gold);background:rgba(201,168,76,0.05)}
+.loc-item-label{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+.loc-item-value{color:var(--text);font-weight:300;line-height:1.6;font-size:0.92rem}
+.loc-item-value a{color:var(--gold)}
+.loc-map-box{background:var(--cream);border-radius:4px;overflow:hidden;border:1px solid #e8e4dc}
+.loc-map-box iframe{width:100%;height:320px;border:none}
+.loc-cta{background:var(--dark);padding:2rem;border-radius:4px;text-align:center;margin-top:3rem;max-width:1100px;margin:3rem auto 0}
+.loc-cta p{color:rgba(255,255,255,0.6);font-size:0.88rem;margin-bottom:1.25rem;letter-spacing:1px}
+.loc-cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ===== ADMIN ===== */
+.admin-section{background:var(--cream);padding:4rem 3rem;min-height:calc(100vh - 70px)}
+.admin-login{max-width:420px;margin:0 auto;background:var(--white);border-radius:6px;padding:2.5rem;border-top:3px solid var(--gold)}
+.admin-login-icon{text-align:center;font-size:2.5rem;margin-bottom:1rem}
+.admin-login-title{font-family:'Playfair Display',serif;text-align:center;font-size:1.5rem;color:var(--dark);margin-bottom:0.5rem}
+.admin-login-sub{text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:2rem}
+.admin-form-group{margin-bottom:1.25rem}
+.admin-form-group label{font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:0.5rem}
+.admin-form-group input{width:100%;padding:0.8rem 1rem;border:1px solid #e8e4dc;border-radius:3px;font-family:'Jost',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.admin-form-group input:focus{border-color:var(--gold)}
+.admin-login-btn{width:100%;background:var(--gold);color:#fff;padding:0.9rem;border:none;border-radius:3px;font-family:'Jost',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s;margin-top:0.5rem}
+.admin-login-btn:hover{opacity:0.85}
+.admin-error{color:#c0392b;font-size:0.82rem;text-align:center;margin-top:0.75rem;display:none}
+.admin-hint{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:1rem;opacity:0.7}
+
+.admin-dashboard{display:none}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;max-width:1100px;margin:0 auto 2rem}
+.admin-header-left .admin-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--dark)}
+.admin-header-left .admin-sub{color:var(--muted);font-size:0.85rem}
+.admin-logout{background:none;border:1px solid #e8e4dc;padding:0.5rem 1rem;border-radius:3px;font-family:'Jost',sans-serif;font-size:0.8rem;cursor:pointer;color:var(--muted);transition:all 0.2s}
+.admin-logout:hover{border-color:var(--gold);color:var(--gold)}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;max-width:1100px;margin:0 auto 2rem}
+.admin-stat{background:var(--white);padding:1.25rem 1.5rem;border-radius:4px;border-left:3px solid var(--gold)}
+.admin-stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--dark);line-height:1}
+.admin-stat-label{font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:0.3rem}
+.admin-filters{display:flex;gap:0.75rem;max-width:1100px;margin:0 auto 1.5rem;flex-wrap:wrap;align-items:center}
+.admin-filter-btn{padding:0.45rem 1rem;border:1px solid #e8e4dc;border-radius:20px;font-size:0.8rem;cursor:pointer;background:var(--white);font-family:'Jost',sans-serif;color:var(--text);transition:all 0.2s}
+.admin-filter-btn:hover,.admin-filter-btn.active{border-color:var(--gold);color:var(--gold);background:#fdf9f0}
+.admin-search{padding:0.45rem 1rem;border:1px solid #e8e4dc;border-radius:20px;font-size:0.8rem;font-family:'Jost',sans-serif;outline:none;width:200px;transition:border-color 0.2s}
+.admin-search:focus{border-color:var(--gold)}
+.rdv-table-wrap{max-width:1100px;margin:0 auto;background:var(--white);border-radius:4px;overflow:hidden;border:1px solid #e8e4dc}
+.rdv-table{width:100%;border-collapse:collapse;font-size:0.87rem}
+.rdv-table th{background:var(--dark);color:rgba(255,255,255,0.7);padding:0.85rem 1rem;text-align:left;font-weight:400;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase}
+.rdv-table td{padding:0.9rem 1rem;border-bottom:1px solid #f0ede6;vertical-align:middle}
+.rdv-table tr:last-child td{border-bottom:none}
+.rdv-table tr:hover td{background:#fdf9f0}
+.status-badge{padding:0.25rem 0.75rem;border-radius:20px;font-size:0.72rem;letter-spacing:0.5px;font-weight:500}
+.status-confirmed{background:#eaf3de;color:#3b6d11}
+.status-pending{background:#faeeda;color:#854f0b}
+.status-cancelled{background:#fcebeb;color:#a32d2d}
+.rdv-action-btn{padding:0.3rem 0.7rem;border:1px solid #e8e4dc;border-radius:3px;font-size:0.75rem;cursor:pointer;background:none;font-family:'Jost',sans-serif;color:var(--muted);transition:all 0.2s;margin-right:0.3rem}
+.rdv-action-btn:hover{border-color:var(--gold);color:var(--gold)}
+.rdv-action-btn.danger:hover{border-color:#c0392b;color:#c0392b}
+.no-rdv{text-align:center;padding:3rem;color:var(--muted);font-size:0.9rem}
+
+/* ===== FOOTER ===== */
+footer{background:#111;color:rgba(255,255,255,0.4);text-align:center;padding:2rem 1.5rem;font-size:0.78rem;letter-spacing:1px}
+footer span{color:var(--gold)}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links a:not(.nav-cta){display:none}
+  .about-grid,.loc-grid{grid-template-columns:1fr}
+  .rdv-form{grid-template-columns:1fr}
+  .rdv-form .full{grid-column:1}
+  .atout{border-right:none;border-bottom:1px solid rgba(255,255,255,0.2)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Mick A Elle</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" data-page="accueil">Accueil</a>
+    <a href="#" class="nav-link" data-page="services">Services</a>
+    <a href="#" class="nav-link" data-page="tarifs">Tarifs</a>
+    <a href="#" class="nav-link" data-page="rdv">Réservation</a>
+    <a href="#" class="nav-link" data-page="localisation">Contact</a>
+    <a href="#" class="nav-link nav-cta" data-page="rdv">Prendre RDV</a>
+  </div>
+</nav>
+
+<!-- ===== PAGE ACCUEIL ===== -->
+<div id="page-accueil" class="page-section active">
+  <div class="hero">
+    <p class="hero-eyebrow">Salon de coiffure · Tassin-la-Demi-Lune</p>
+    <h1>Mick A Elle<br><em>Coiffure</em></h1>
+    <p class="hero-sub">Homme · Femme · Coloration · Soins</p>
+    <p class="hero-tagline">"Votre beauté, notre passion — chaque coupe raconte une histoire."</p>
+    <div class="hero-btns">
+      <button class="btn-gold nav-link" data-page="rdv">Réserver maintenant</button>
+      <button class="btn-outline nav-link" data-page="services">Découvrir nos services</button>
+    </div>
+  </div>
+
+  <div class="atouts">
+    <div class="atout"><div class="atout-icon">✂️</div><div class="atout-title">Expertise & Style</div><div class="atout-text">Des coiffeurs passionnés, des coupes qui vous ressemblent</div></div>
+    <div class="atout"><div class="atout-icon">💆</div><div class="atout-title">Détente & Bien-être</div><div class="atout-text">Massages crâniens et soins capillaires premium</div></div>
+    <div class="atout"><div class="atout-icon">📅</div><div class="atout-title">Réservation facile</div><div class="atout-text">Prenez rendez-vous en ligne en 2 minutes</div></div>
+    <div class="atout"><div class="atout-icon">⭐</div><div class="atout-title">Satisfaction garantie</div><div class="atout-text">Votre sourire, c'est notre plus belle récompense</div></div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-grid">
+      <div class="about-dark">
+        <div class="about-dark-title">Un salon où vous vous sentez chez vous.</div>
+        <p class="about-dark-text">Depuis notre ouverture, Mick A Elle Coiffure accueille hommes et femmes dans une atmosphère chaleureuse et bienveillante. Ici, chaque client est unique et chaque coupe est pensée sur mesure.</p>
+      </div>
+      <div>
+        <p class="section-label">Notre histoire</p>
+        <h2 class="section-title">Le talent au service de votre beauté</h2>
+        <div class="section-line"></div>
+        <p class="about-desc">Au cœur de Tassin-la-Demi-Lune, notre salon est bien plus qu'un lieu de coiffure — c'est un espace de confiance où vous pouvez vous laisser aller, vous ressourcer et repartir transformé(e).</p>
+        <div class="about-list">
+          <div class="about-item"><div class="about-dot"></div><div class="about-item-text">Expertise en coiffure homme & femme toutes textures</div></div>
+          <div class="about-item"><div class="about-dot"></div><div class="about-item-text">Colorations et techniques modernes avec produits professionnels</div></div>
+          <div class="about-item"><div class="about-dot"></div><div class="about-item-text">Soins capillaires et massages crâniens relaxants</div></div>
+          <div class="about-item"><div class="about-dot"></div><div class="about-item-text">Conseil personnalisé adapté à votre morphologie et style de vie</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>Mick A Elle Coiffure</span> · 85 Av. de la République, 69160 Tassin-la-Demi-Lune · 04 78 34 69 14</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE SERVICES ===== -->
+<div id="page-services" class="page-section">
+  <div style="background:var(--white);padding:3.5rem 3rem">
+    <div class="services-intro">
+      <p class="section-label">Nos prestations</p>
+      <h2 class="section-title">Tout ce dont vous avez besoin</h2>
+      <div class="section-line"></div>
+      <p style="color:var(--muted);font-weight:300;line-height:1.8">"Parce que prendre soin de vous, c'est prendre soin de votre confiance en vous."</p>
+    </div>
+  </div>
+  <div class="services-section" style="padding-top:0">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon">✂️</div>
+        <div class="svc-title">Coiffure Femme</div>
+        <div class="svc-desc">Des coupes tendance aux coiffures de soirée, révélez votre beauté naturelle avec notre expertise feminine.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Coupe + brushing</span><span class="svc-item-price">35 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Coupe seule</span><span class="svc-item-price">25 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Brushing</span><span class="svc-item-price">20 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Chignon / Coiffage</span><span class="svc-item-price">30 €</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="rdv" style="width:100%;padding:0.7rem">Réserver</button>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💈</div>
+        <div class="svc-title">Coiffure Homme</div>
+        <div class="svc-desc">Coupe classique, dégradé moderne, entretien barbe — un style net et soigné qui fait la différence.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Coupe classique</span><span class="svc-item-price">18 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Coupe + barbe</span><span class="svc-item-price">28 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Dégradé</span><span class="svc-item-price">22 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Barbe seule</span><span class="svc-item-price">12 €</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="rdv" style="width:100%;padding:0.7rem">Réserver</button>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-title">Coloration & Mèches</div>
+        <div class="svc-desc">Sublimez votre couleur avec nos techniques de pointe : balayage, ombré, tie and dye, coloration express.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Coloration complète</span><span class="svc-item-price">60 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Balayage / Mèches</span><span class="svc-item-price">75 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Tie and dye</span><span class="svc-item-price">85 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Coloration homme</span><span class="svc-item-price">45 €</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="rdv" style="width:100%;padding:0.7rem">Réserver</button>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💆</div>
+        <div class="svc-title">Soins & Massage</div>
+        <div class="svc-desc">Offrez-vous un moment de pure détente avec nos soins capillaires et massages crâniens apaisants.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Soin hydratant</span><span class="svc-item-price">25 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Soin restructurant</span><span class="svc-item-price">30 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Massage crânien</span><span class="svc-item-price">20 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Soin + massage</span><span class="svc-item-price">40 €</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="rdv" style="width:100%;padding:0.7rem">Réserver</button>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">👦</div>
+        <div class="svc-title">Enfants</div>
+        <div class="svc-desc">Un moment doux et ludique pour les petits. Nos coiffeurs savent mettre les enfants à l'aise.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Coupe enfant (- 10 ans)</span><span class="svc-item-price">14 €</span></li>
+          <li class="svc-item"><span class="svc-item-name">Coupe ado (10-16 ans)</span><span class="svc-item-price">18 €</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="rdv" style="width:100%;padding:0.7rem;margin-top:1.25rem">Réserver</button>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">💍</div>
+        <div class="svc-title">Mariages & Événements</div>
+        <div class="svc-desc">Votre grand jour mérite le meilleur. Coiffure de mariée, témoins, enterrements de vie de jeune fille — on s'occupe de tout.</div>
+        <ul class="svc-items">
+          <li class="svc-item"><span class="svc-item-name">Coiffure mariée</span><span class="svc-item-price">Sur devis</span></li>
+          <li class="svc-item"><span class="svc-item-name">Groupe / Témoin</span><span class="svc-item-price">Sur devis</span></li>
+        </ul>
+        <button class="btn-gold nav-link" data-page="localisation" style="width:100%;padding:0.7rem;margin-top:1.25rem">Nous contacter</button>
+      </div>
+    </div>
+  </div>
+  <footer style="background:#111;color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.78rem;letter-spacing:1px">
+    <p>© 2025 <span style="color:var(--gold)">Mick A Elle Coiffure</span> · Tassin-la-Demi-Lune · 04 78 34 69 14</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE TARIFS ===== -->
+<div id="page-tarifs" class="page-section">
+  <div style="background:var(--white);padding:3.5rem 3rem 2rem">
+    <div class="tarifs-intro">
+      <p class="section-label">Grille tarifaire</p>
+      <h2 class="section-title">Nos tarifs</h2>
+      <div class="section-line"></div>
+      <p style="color:var(--muted);font-weight:300;line-height:1.8">"La qualité n'est jamais un hasard — c'est le résultat d'un travail passionné à prix juste."</p>
+    </div>
+  </div>
+  <div style="background:var(--cream);padding:0 3rem 4rem">
+    <div class="tarifs-grid">
+      <div class="tarif-card">
+        <div class="tarif-card-title">✂️ Femme</div>
+        <div class="tarif-row"><span class="tarif-name">Coupe + brushing</span><span class="tarif-price">35 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Coupe seule</span><span class="tarif-price">25 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Brushing long</span><span class="tarif-price">20 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Mise en forme / Chignon</span><span class="tarif-price">30 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Coloration complète</span><span class="tarif-price">60 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Balayage / Mèches</span><span class="tarif-price">75 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Tie and dye</span><span class="tarif-price">85 €</span></div>
+        <div class="tarif-note">* Tarifs indicatifs, peuvent varier selon longueur des cheveux</div>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-card-title">💈 Homme</div>
+        <div class="tarif-row"><span class="tarif-name">Coupe classique</span><span class="tarif-price">18 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Dégradé</span><span class="tarif-price">22 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Coupe + barbe</span><span class="tarif-price">28 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Barbe seule</span><span class="tarif-price">12 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Coloration homme</span><span class="tarif-price">45 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Soin capillaire</span><span class="tarif-price">20 €</span></div>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-card-title">💆 Soins & Bien-être</div>
+        <div class="tarif-row"><span class="tarif-name">Soin hydratant</span><span class="tarif-price">25 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Soin restructurant</span><span class="tarif-price">30 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Massage crânien (15 min)</span><span class="tarif-price">20 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Soin + massage crânien</span><span class="tarif-price">40 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Soin + coupe + massage</span><span class="tarif-price">55 €</span></div>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-card-title">👦 Enfants & Ados</div>
+        <div class="tarif-row"><span class="tarif-name">Coupe enfant (- 10 ans)</span><span class="tarif-price">14 €</span></div>
+        <div class="tarif-row"><span class="tarif-name">Coupe ado (10-16 ans)</span><span class="tarif-price">18 €</span></div>
+        <div class="tarif-note">* Les tarifs mariages & événements sont sur devis. Contactez-nous pour un forfait personnalisé.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <button class="btn-gold nav-link" data-page="rdv">Réserver une prestation</button>
+    </div>
+  </div>
+  <footer style="background:#111;color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.78rem;letter-spacing:1px">
+    <p>© 2025 <span style="color:var(--gold)">Mick A Elle Coiffure</span> · Tassin-la-Demi-Lune · 04 78 34 69 14</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE RDV ===== -->
+<div id="page-rdv" class="page-section">
+  <div style="background:var(--white);padding:3.5rem 3rem 2rem">
+    <div style="max-width:900px;margin:0 auto">
+      <p class="section-label">Prise de rendez-vous</p>
+      <h2 class="section-title">Réservez votre moment</h2>
+      <div class="section-line"></div>
+      <p style="color:var(--muted);font-weight:300;line-height:1.8">"Parce que vous méritez le meilleur — en quelques clics, votre créneau est réservé."</p>
+    </div>
+  </div>
+  <div class="rdv-section" style="padding-top:2rem">
+    <div class="rdv-container">
+      <div class="rdv-steps">
+        <div class="rdv-step active" id="step-label-1">① Service</div>
+        <div class="rdv-step" id="step-label-2">② Date & Heure</div>
+        <div class="rdv-step" id="step-label-3">③ Vos infos</div>
+        <div class="rdv-step" id="step-label-4">④ Confirmation</div>
+      </div>
+      <div class="rdv-body">
+
+        <!-- Étape 1 : Choix service -->
+        <div class="rdv-panel active" id="rdv-step-1">
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem">Quel service souhaitez-vous ?</p>
+          <div class="services-choice">
+            <button class="svc-btn" data-service="Coiffure Femme" data-price="35"><div class="svc-btn-icon">✂️</div><div class="svc-btn-name">Coiffure Femme</div><div class="svc-btn-price">dès 35 €</div></button>
+            <button class="svc-btn" data-service="Coiffure Homme" data-price="18"><div class="svc-btn-icon">💈</div><div class="svc-btn-name">Coiffure Homme</div><div class="svc-btn-price">dès 18 €</div></button>
+            <button class="svc-btn" data-service="Coloration" data-price="60"><div class="svc-btn-icon">🎨</div><div class="svc-btn-name">Coloration</div><div class="svc-btn-price">dès 60 €</div></button>
+            <button class="svc-btn" data-service="Soins & Massage" data-price="25"><div class="svc-btn-icon">💆</div><div class="svc-btn-name">Soins & Massage</div><div class="svc-btn-price">dès 25 €</div></button>
+            <button class="svc-btn" data-service="Enfants" data-price="14"><div class="svc-btn-icon">👦</div><div class="svc-btn-name">Enfants</div><div class="svc-btn-price">dès 14 €</div></button>
+            <button class="svc-btn" data-service="Autre" data-price="0"><div class="svc-btn-icon">💍</div><div class="svc-btn-name">Mariage / Autre</div><div class="svc-btn-price">Sur devis</div></button>
+          </div>
+          <div class="rdv-nav"><span></span><button class="btn-gold" id="step1-next" disabled>Suivant →</button></div>
+        </div>
+
+        <!-- Étape 2 : Calendrier -->
+        <div class="rdv-panel" id="rdv-step-2">
+          <div class="cal-header">
+            <button class="cal-nav" id="cal-prev">‹</button>
+            <div class="cal-title" id="cal-title">Mai 2025</div>
+            <button class="cal-nav" id="cal-next">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div id="slots-container" style="display:none">
+            <div class="slots-title">Créneaux disponibles</div>
+            <div class="slots" id="slots-list"></div>
+          </div>
+          <div class="rdv-nav">
+            <button class="btn-outline" id="step2-prev">← Retour</button>
+            <button class="btn-gold" id="step2-next" disabled>Suivant →</button>
+          </div>
+        </div>
+
+        <!-- Étape 3 : Infos client -->
+        <div class="rdv-panel" id="rdv-step-3">
+          <div class="rdv-summary" id="rdv-summary-mini"></div>
+          <div class="rdv-form">
+            <div><label>Prénom *</label><input type="text" id="inp-prenom" placeholder="Marie"></div>
+            <div><label>Nom *</label><input type="text" id="inp-nom" placeholder="Dupont"></div>
+            <div><label>Téléphone *</label><input type="tel" id="inp-tel" placeholder="06 12 34 56 78"></div>
+            <div><label>Email</label><input type="email" id="inp-email" placeholder="marie@email.com"></div>
+            <div class="full"><label>Message (optionnel)</label><textarea id="inp-message" placeholder="Précisez vos souhaits, longueur des cheveux, allergies..."></textarea></div>
+          </div>
+          <div class="rdv-nav">
+            <button class="btn-outline" id="step3-prev">← Retour</button>
+            <button class="btn-gold" id="step3-next">Confirmer le RDV →</button>
+          </div>
+        </div>
+
+        <!-- Étape 4 : Confirmation -->
+        <div class="rdv-panel" id="rdv-step-4">
+          <div class="rdv-confirm-box">
+            <div class="rdv-confirm-icon">✅</div>
+            <div class="rdv-confirm-title">Rendez-vous enregistré !</div>
+            <p class="rdv-confirm-text" id="rdv-confirm-text">Votre demande a bien été prise en compte. Le salon vous contactera pour confirmation au numéro fourni.</p>
+            <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+              <button class="btn-gold" id="rdv-nouveau">Prendre un autre RDV</button>
+              <button class="btn-outline nav-link" data-page="accueil">Retour à l'accueil</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <footer style="background:#111;color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.78rem;letter-spacing:1px">
+    <p>© 2025 <span style="color:var(--gold)">Mick A Elle Coiffure</span> · 04 78 34 69 14</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE LOCALISATION ===== -->
+<div id="page-localisation" class="page-section">
+  <div style="background:var(--white);padding:3.5rem 3rem 2rem">
+    <div style="max-width:1100px;margin:0 auto">
+      <p class="section-label">Nous trouver</p>
+      <h2 class="section-title">Contact & Accès</h2>
+      <div class="section-line"></div>
+      <p style="color:var(--muted);font-weight:300;line-height:1.8">"À deux pas de chez vous, au cœur de Tassin-la-Demi-Lune."</p>
+    </div>
+  </div>
+  <div class="loc-section" style="padding-top:2rem">
+    <div class="loc-grid">
+      <div class="loc-infos">
+        <div class="loc-item">
+          <div class="loc-item-icon">📍</div>
+          <div><div class="loc-item-label">Adresse</div><div class="loc-item-value">85 Av. de la République<br>69160 Tassin-la-Demi-Lune<br><a href="https://maps.google.com/?q=85+Avenue+de+la+République+69160+Tassin-la-Demi-Lune" target="_blank">Voir sur Google Maps →</a></div></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-item-icon">📞</div>
+          <div><div class="loc-item-label">Téléphone</div><div class="loc-item-value"><a href="tel:0478346914" style="color:var(--gold);font-size:1.1rem;font-weight:500">04 78 34 69 14</a></div></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-item-icon">🕐</div>
+          <div><div class="loc-item-label">Horaires d'ouverture</div><div class="loc-item-value">Mardi – Vendredi : 9h00 – 19h00<br>Samedi : 9h00 – 18h00<br><span style="color:#c0392b">Dimanche & Lundi : Fermé</span></div></div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-item-icon">🚌</div>
+          <div><div class="loc-item-label">Accès</div><div class="loc-item-value">Bus TCL · Parking à proximité<br>Accessible PMR</div></div>
+        </div>
+      </div>
+      <div class="loc-map-box">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2783.8!2d4.7736!3d45.7636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4ec632edff1cd%3A0x36a755ca2d9e877f!2sMick%20A%20Elle%20Coiffure!5e0!3m2!1sfr!2sfr!4v1620000000000" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="loc-cta">
+      <p>Prêt(e) à prendre soin de vous ? Appelez-nous ou réservez en ligne !</p>
+      <div class="loc-cta-btns">
+        <a href="tel:0478346914" class="btn-gold">📞 Appeler maintenant</a>
+        <button class="btn-outline nav-link" data-page="rdv" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8)">Réserver en ligne</button>
+      </div>
+    </div>
+  </div>
+  <footer style="background:#111;color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.78rem;letter-spacing:1px">
+    <p>© 2025 <span style="color:var(--gold)">Mick A Elle Coiffure</span> · Tous droits réservés</p>
+  </footer>
+</div>
+
+<!-- ===== PAGE ADMIN ===== -->
+<div id="page-admin" class="page-section">
+  <div class="admin-section">
+
+    <div class="admin-login" id="admin-login-box">
+      <div class="admin-login-icon">🔐</div>
+      <div class="admin-login-title">Espace Patron</div>
+      <div class="admin-login-sub">Accès réservé à l'équipe du salon</div>
+      <div class="admin-form-group"><label>Identifiant</label><input type="text" id="admin-user" placeholder="admin"></div>
+      <div class="admin-form-group"><label>Mot de passe</label><input type="password" id="admin-pass" placeholder="••••••••"></div>
+      <button class="admin-login-btn" id="admin-login-btn">Se connecter</button>
+      <div class="admin-error" id="admin-error">Identifiant ou mot de passe incorrect.</div>
+      <div class="admin-hint">Identifiants par défaut : admin / mick2025<br>(À changer dans le code HTML)</div>
+    </div>
+
+    <div class="admin-dashboard" id="admin-dashboard">
+      <div class="admin-header">
+        <div class="admin-header-left">
+          <div class="admin-title">Tableau de bord</div>
+          <div class="admin-sub">Gestion des rendez-vous · Mick A Elle Coiffure</div>
+        </div>
+        <button class="admin-logout" id="admin-logout-btn">Se déconnecter</button>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-total">0</div><div class="admin-stat-label">Total RDV</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-today">0</div><div class="admin-stat-label">Aujourd'hui</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-week">0</div><div class="admin-stat-label">Cette semaine</div></div>
+        <div class="admin-stat"><div class="admin-stat-num" id="stat-pending">0</div><div class="admin-stat-label">En attente</div></div>
+      </div>
+      <div class="admin-filters">
+        <button class="admin-filter-btn active" data-filter="all">Tous</button>
+        <button class="admin-filter-btn" data-filter="confirmed">Confirmés</button>
+        <button class="admin-filter-btn" data-filter="pending">En attente</button>
+        <button class="admin-filter-btn" data-filter="cancelled">Annulés</button>
+        <input type="text" class="admin-search" id="admin-search" placeholder="Rechercher un client...">
+      </div>
+      <div class="rdv-table-wrap">
+        <table class="rdv-table">
+          <thead><tr><th>Client</th><th>Service</th><th>Date & Heure</th><th>Téléphone</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody id="admin-rdv-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'mick2025';
+
+let rdvDB = JSON.parse(localStorage.getItem('mickrdv') || '[]');
+let rdvState = {service:'',price:0,date:'',time:'',prenom:'',nom:'',tel:'',email:'',message:''};
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDate = null;
+let selectedSlot = null;
+let adminFilter = 'all';
+
+function saveDB(){localStorage.setItem('mickrdv',JSON.stringify(rdvDB));}
+
+function navigate(page){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('[data-page="'+page+'"]').forEach(a=>a.classList.add('active'));
+  window.scrollTo(0,0);
+  if(page==='admin') renderAdmin();
+}
+
+document.querySelectorAll('.nav-link,[data-page]').forEach(el=>{
+  el.addEventListener('click',function(e){
+    e.preventDefault();
+    const page = this.dataset.page;
+    if(page) navigate(page);
+  });
+});
+
+// ===== RDV =====
+function goRdvStep(n){
+  document.querySelectorAll('.rdv-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.rdv-step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1<n) s.classList.add('done');
+    if(i+1===n) s.classList.add('active');
+  });
+  document.getElementById('rdv-step-'+n).classList.add('active');
+}
+
+document.querySelectorAll('.svc-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.svc-btn').forEach(b=>b.classList.remove('selected'));
+    this.classList.add('selected');
+    rdvState.service = this.dataset.service;
+    rdvState.price = this.dataset.price;
+    document.getElementById('step1-next').disabled = false;
+  });
+});
+
+document.getElementById('step1-next').addEventListener('click',()=>{goRdvStep(2);renderCal();});
+document.getElementById('step2-prev').addEventListener('click',()=>goRdvStep(1));
+document.getElementById('step3-prev').addEventListener('click',()=>goRdvStep(2));
+document.getElementById('step2-next').addEventListener('click',()=>{
+  updateSummaryMini();
+  goRdvStep(3);
+});
+document.getElementById('step3-next').addEventListener('click',()=>{
+  const p = document.getElementById('inp-prenom').value.trim();
+  const n = document.getElementById('inp-nom').value.trim();
+  const t = document.getElementById('inp-tel').value.trim();
+  if(!p||!n||!t){alert('Veuillez remplir les champs obligatoires.');return;}
+  rdvState.prenom=p; rdvState.nom=n; rdvState.tel=t;
+  rdvState.email=document.getElementById('inp-email').value.trim();
+  rdvState.message=document.getElementById('inp-message').value.trim();
+  const rdv={id:Date.now(),service:rdvState.service,price:rdvState.price,date:rdvState.date,time:rdvState.time,prenom:p,nom:n,tel:t,email:rdvState.email,message:rdvState.message,status:'pending',createdAt:new Date().toISOString()};
+  rdvDB.push(rdv); saveDB();
+  document.getElementById('rdv-confirm-text').textContent='Merci '+p+' ! Votre demande pour "'+rdvState.service+'" le '+rdvState.date+' à '+rdvState.time+' a été enregistrée. Nous vous contacterons au '+t+' pour confirmation.';
+  goRdvStep(4);
+});
+document.getElementById('rdv-nouveau').addEventListener('click',()=>{
+  rdvState={service:'',price:0,date:'',time:'',prenom:'',nom:'',tel:'',email:'',message:''};
+  selectedDate=null; selectedSlot=null;
+  document.querySelectorAll('.svc-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('step1-next').disabled=true;
+  document.getElementById('step2-next').disabled=true;
+  document.getElementById('inp-prenom').value=''; document.getElementById('inp-nom').value='';
+  document.getElementById('inp-tel').value=''; document.getElementById('inp-email').value='';
+  document.getElementById('inp-message').value='';
+  goRdvStep(1);
+});
+
+function updateSummaryMini(){
+  document.getElementById('rdv-summary-mini').innerHTML=
+    '<div style="font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem">Récapitulatif</div>'+
+    '<div class="rdv-summary-row"><span class="rdv-summary-label">Service</span><span class="rdv-summary-value">'+rdvState.service+'</span></div>'+
+    '<div class="rdv-summary-row"><span class="rdv-summary-label">Date</span><span class="rdv-summary-value">'+rdvState.date+'</span></div>'+
+    '<div class="rdv-summary-row"><span class="rdv-summary-label">Heure</span><span class="rdv-summary-value">'+rdvState.time+'</span></div>';
+}
+
+const MONTHS_FR=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DAYS_FR=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const TAKEN_SLOTS=['09:00','10:30','14:00','15:30','16:00'];
+const ALL_SLOTS=['09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30'];
+
+function renderCal(){
+  document.getElementById('cal-title').textContent=MONTHS_FR[calMonth]+' '+calYear;
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+  DAYS_FR.forEach(d=>{const el=document.createElement('div');el.className='cal-day-name';el.textContent=d;grid.appendChild(el);});
+  const first=new Date(calYear,calMonth,1);
+  let startDay=(first.getDay()+6)%7;
+  for(let i=0;i<startDay;i++){const el=document.createElement('div');el.className='cal-day empty';grid.appendChild(el);}
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date();
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');
+    el.className='cal-day';
+    el.textContent=d;
+    const dt=new Date(calYear,calMonth,d);
+    const dow=dt.getDay();
+    if(dt<new Date(today.getFullYear(),today.getMonth(),today.getDate())||dow===0||dow===1){
+      el.classList.add('disabled');
+    } else {
+      const ds=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      if(selectedDate===ds) el.classList.add('selected');
+      if(d===today.getDate()&&calMonth===today.getMonth()&&calYear===today.getFullYear()) el.classList.add('today');
+      el.addEventListener('click',()=>{selectDate(ds,el);});
+    }
+    grid.appendChild(el);
+  }
+  document.getElementById('slots-container').style.display='none';
+  document.getElementById('step2-next').disabled=true;
+}
+
+function selectDate(ds,el){
+  selectedDate=ds; selectedSlot=null;
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  const [y,m,d]=ds.split('-');
+  rdvState.date=d+'/'+m+'/'+y;
+  renderSlots(ds);
+}
+
+function renderSlots(ds){
+  const takenToday = rdvDB.filter(r=>r.date===rdvState.date&&r.status!=='cancelled').map(r=>r.time);
+  const sl=document.getElementById('slots-list');
+  sl.innerHTML='';
+  ALL_SLOTS.forEach(s=>{
+    const btn=document.createElement('button');
+    btn.className='slot';
+    btn.textContent=s;
+    if(TAKEN_SLOTS.includes(s)||takenToday.includes(s)){
+      btn.classList.add('taken');
+      btn.disabled=true;
+    } else {
+      if(selectedSlot===s) btn.classList.add('selected');
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.slot').forEach(x=>x.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedSlot=s; rdvState.time=s;
+        document.getElementById('step2-next').disabled=false;
+      });
+    }
+    sl.appendChild(btn);
+  });
+  document.getElementById('slots-container').style.display='block';
+}
+
+document.getElementById('cal-prev').addEventListener('click',()=>{
+  calMonth--; if(calMonth<0){calMonth=11;calYear--;} renderCal();
+});
+document.getElementById('cal-next').addEventListener('click',()=>{
+  calMonth++; if(calMonth>11){calMonth=0;calYear++;} renderCal();
+});
+
+// ===== ADMIN =====
+document.getElementById('admin-login-btn').addEventListener('click',()=>{
+  const u=document.getElementById('admin-user').value;
+  const p=document.getElementById('admin-pass').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    document.getElementById('admin-login-box').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    renderAdminTable();
+  } else {
+    document.getElementById('admin-error').style.display='block';
+  }
+});
+document.getElementById('admin-user').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('admin-login-btn').click();});
+document.getElementById('admin-pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('admin-login-btn').click();});
+
+document.getElementById('admin-logout-btn').addEventListener('click',()=>{
+  document.getElementById('admin-login-box').style.display='block';
+  document.getElementById('admin-dashboard').style.display='none';
+  document.getElementById('admin-user').value='';
+  document.getElementById('admin-pass').value='';
+  document.getElementById('admin-error').style.display='none';
+});
+
+document.querySelectorAll('.admin-filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.admin-filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    adminFilter=this.dataset.filter;
+    renderAdminTable();
+  });
+});
+document.getElementById('admin-search').addEventListener('input',renderAdminTable);
+
+function renderAdmin(){
+  const logged=document.getElementById('admin-dashboard').style.display==='block';
+  if(logged) renderAdminTable();
+}
+
+function renderAdminTable(){
+  rdvDB=JSON.parse(localStorage.getItem('mickrdv')||'[]');
+  const search=document.getElementById('admin-search').value.toLowerCase();
+  let filtered=rdvDB.filter(r=>{
+    if(adminFilter!=='all'&&r.status!==adminFilter) return false;
+    if(search&&!((r.prenom+' '+r.nom).toLowerCase().includes(search))&&!r.tel.includes(search)) return false;
+    return true;
+  }).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+
+  const today=new Date().toLocaleDateString('fr-FR');
+  const week=new Date(); week.setDate(week.getDate()+7);
+  document.getElementById('stat-total').textContent=rdvDB.length;
+  document.getElementById('stat-today').textContent=rdvDB.filter(r=>r.date===today).length;
+  document.getElementById('stat-pending').textContent=rdvDB.filter(r=>r.status==='pending').length;
+  document.getElementById('stat-week').textContent=rdvDB.filter(r=>{
+    if(!r.date) return false;
+    const [d,m,y]=r.date.split('/');
+    const dt=new Date(y,m-1,d);
+    return dt<=week&&dt>=new Date();
+  }).length;
+
+  const tbody=document.getElementById('admin-rdv-tbody');
+  if(filtered.length===0){
+    tbody.innerHTML='<tr><td colspan="6" class="no-rdv">Aucun rendez-vous trouvé.</td></tr>';
+    return;
+  }
+  tbody.innerHTML=filtered.map(r=>`
+    <tr>
+      <td><div style="font-weight:500;font-size:0.9rem">${r.prenom} ${r.nom}</div>${r.email?'<div style="font-size:0.78rem;color:var(--muted)">'+r.email+'</div>':''}</td>
+      <td>${r.service}</td>
+      <td><div style="font-weight:500">${r.date}</div><div style="font-size:0.8rem;color:var(--muted)">${r.time}</div></td>
+      <td><a href="tel:${r.tel}" style="color:var(--gold)">${r.tel}</a></td>
+      <td><span class="status-badge ${r.status==='confirmed'?'status-confirmed':r.status==='cancelled'?'status-cancelled':'status-pending'}">${r.status==='confirmed'?'Confirmé':r.status==='cancelled'?'Annulé':'En attente'}</span></td>
+      <td>
+        ${r.status!=='confirmed'?`<button class="rdv-action-btn" onclick="changeStatus(${r.id},'confirmed')">✓ Confirmer</button>`:''}
+        ${r.status!=='cancelled'?`<button class="rdv-action-btn danger" onclick="changeStatus(${r.id},'cancelled')">✗ Annuler</button>`:''}
+        <button class="rdv-action-btn danger" onclick="deleteRdv(${r.id})">🗑</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function changeStatus(id,status){
+  const rdv=rdvDB.find(r=>r.id===id);
+  if(rdv){rdv.status=status;saveDB();renderAdminTable();}
+}
+function deleteRdv(id){
+  if(confirm('Supprimer ce rendez-vous ?')){
+    rdvDB=rdvDB.filter(r=>r.id!==id);
+    saveDB();renderAdminTable();
+  }
+}
+
+navigate('accueil');
+</script>
+</body>
+</html>
